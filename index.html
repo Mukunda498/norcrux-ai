@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORCRUX AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0b18;color:white;min-height:100vh}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29243f}
+.logo{font-size:25px;font-weight:bold;background:linear-gradient(90deg,#a855f7,#38bdf8);background-clip:text;color:transparent}
+.tag{color:#c4b5fd;font-size:13px}
+main{max-width:950px;margin:65px auto;padding:20px;text-align:center}
+h1{font-size:clamp(34px,6vw,55px);margin-bottom:12px}
+.gradient{background:linear-gradient(90deg,#c084fc,#60a5fa,#f0abfc);background-clip:text;color:transparent}
+.sub{color:#aaa;margin-bottom:35px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:35px 0}
+.tool{padding:22px 12px;border:1px solid #393052;border-radius:15px;background:#171429;cursor:pointer;transition:.2s}
+.tool:hover{border-color:#a855f7;transform:translateY(-3px)}
+.tool span{display:block;font-size:27px;margin-bottom:10px}
+.tool b{font-size:14px}
+.chat{background:#171429;border:1px solid #51416f;padding:10px;border-radius:16px;display:flex;gap:10px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px;font-size:15px}
+button{background:linear-gradient(90deg,#9333ea,#2563eb);border:0;color:white;padding:12px 22px;border-radius:10px;cursor:pointer;font-weight:bold}
+#output{margin-top:20px;text-align:left;line-height:1.6;white-space:pre-wrap}
+footer{color:#777;text-align:center;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NORCRUX AI</div>
+<div class="tag">YOUR AI. YOUR WORLD.</div>
+</header>
+<main>
+<h1>Welcome to <span class="gradient">NORCRUX AI</span></h1>
+<p class="sub">One platform. Endless possibilities. What can I help you create?</p>
+
+<div class="tools">
+<div class="tool" onclick="choose('AI Chat')"><span>💬</span><b>AI Chat</b></div>
+<div class="tool" onclick="choose('Image Generator')"><span>🎨</span><b>Image Generator</b></div>
+<div class="tool" onclick="choose('Video Generator')"><span>🎬</span><b>Video Generator</b></div>
+<div class="tool" onclick="choose('AI Voice')"><span>🎙️</span><b>AI Voice</b></div>
+<div class="tool" onclick="choose('AI Coding')"><span>💻</span><b>AI Coding</b></div>
+<div class="tool" onclick="choose('AI Search')"><span>🔎</span><b>AI Search</b></div>
+<div class="tool" onclick="choose('AI Writing')"><span>✍️</span><b>AI Writing</b></div>
+<div class="tool" onclick="choose('Document Analyzer')"><span>📄</span><b>Document Analyzer</b></div>
+</div>
+
+<div class="chat">
+<input id="prompt" placeholder="Ask NORCRUX AI anything..." onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">Send ↗</button>
+</div>
+<div id="output"></div>
+</main>
+<footer>© 2026 NORCRUX AI · Powered by imagination</footer>
+
+<script>
+let selected="AI Chat";
+function choose(name){
+selected=name;
+document.getElementById("prompt").placeholder="Ask "+name+"...";
+document.getElementById("prompt").focus();
+}
+function send(){
+let value=document.getElementById("prompt").value.trim();
+if(!value)return;
+document.getElementById("output").textContent=
+"You selected: "+selected+"\n\nYour request: "+value+
+"\n\nNORCRUX AI is being connected to its AI services. This feature will become available as we build the next stages!";
+document.getElementById("prompt").value="";
+}
+</script>
+</body>
+</html>
