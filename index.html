@@ -5,89 +5,258 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NORCRUX AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;color:white;
- background:linear-gradient(135deg,#080b20,#21104a,#073c55);
- min-height:100vh;padding:25px;
+* {
+  box-sizing: border-box;
 }
-header{text-align:center;padding:35px 10px}
-h1{font-size:44px;margin:0;color:#9cecff}
-header p{color:#c8c8e8}
-.tools{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:14px;max-width:950px;margin:25px auto;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 10% 10%, #6425a8, transparent 35%),
+    radial-gradient(circle at 90% 20%, #075e91, transparent 35%),
+    linear-gradient(135deg, #09051c, #17103b, #071d36);
 }
-.tool{
- padding:22px 12px;text-align:center;border:1px solid #ffffff30;
- border-radius:15px;background:#ffffff12;cursor:pointer;
+
+header {
+  padding: 24px 16px;
+  text-align: center;
 }
-.tool:hover,.tool.active{background:#6854c9}
-main{
- max-width:850px;margin:25px auto;padding:22px;
- background:#ffffff12;border:1px solid #ffffff30;border-radius:18px;
+
+.logo {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  font-size: 48px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #a855f7, #22d3ee, #ec4899);
+  box-shadow: 0 0 30px #8b5cf6;
 }
-textarea{
- width:100%;height:100px;padding:14px;border-radius:10px;
- border:1px solid #777;background:#10152d;color:white;font-size:16px;
+
+h1 {
+  font-size: 34px;
+  margin: 15px 0 5px;
+  background: linear-gradient(90deg, #c084fc, #67e8f9, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-button{
- margin-top:12px;padding:13px 25px;border:0;border-radius:10px;
- background:linear-gradient(90deg,#00c6ff,#8b5cf6);
- color:white;font-weight:bold;cursor:pointer;
+
+.subtitle {
+  color: #cbd5e1;
+  margin: 8px;
 }
-#output{
- white-space:pre-wrap;margin-top:20px;padding:15px;
- background:#080b20;border-radius:10px;min-height:55px;
+
+.tools {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 13px;
 }
-footer{text-align:center;color:#aaa;margin:30px}
+
+.tool {
+  padding: 19px 8px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  background: #ffffff12;
+  transition: 0.2s;
+  font-size: 15px;
+}
+
+.tool:hover, .tool.active {
+  background: linear-gradient(135deg, #7c3aed, #0891b2);
+  border-color: #a5f3fc;
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px #6366f180;
+}
+
+.tool-icon {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+main {
+  width: 90%;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 25px;
+  border: 1px solid #ffffff35;
+  border-radius: 22px;
+  background: #ffffff12;
+  box-shadow: 0 10px 40px #00000050;
+}
+
+h2 {
+  text-align: center;
+  color: #a5f3fc;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 16px;
+  border: 1px solid #ffffff50;
+  border-radius: 13px;
+  outline: none;
+  resize: vertical;
+  background: #09051c;
+  color: white;
+  font-size: 16px;
+}
+
+textarea:focus {
+  border-color: #67e8f9;
+}
+
+button {
+  width: 100%;
+  margin-top: 13px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(90deg, #9333ea, #0891b2, #db2777);
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#output {
+  min-height: 65px;
+  margin-top: 20px;
+  padding: 17px;
+  border-radius: 12px;
+  background: #08051a90;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+@media(max-width: 500px) {
+  h1 { font-size: 27px; }
+  main { padding: 17px; }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>NORCRUX AI</h1>
-<p>Your All-in-One AI Platform</p>
+  <div class="logo">N</div>
+  <h1>NORCRUX AI</h1>
+  <p class="subtitle">Your All-in-One AI Platform</p>
 </header>
 
 <section class="tools">
-<div class="tool active" onclick="choose('AI Chat',this)">💬<br>AI Chat</div>
-<div class="tool" onclick="choose('Image Generator',this)">🎨<br>Image Generator</div>
-<div class="tool" onclick="choose('Video Generator',this)">🎬<br>Video Generator</div>
-<div class="tool" onclick="choose('AI Voice',this)">🎙️<br>AI Voice</div>
-<div class="tool" onclick="choose('AI Coding',this)">💻<br>AI Coding</div>
-<div class="tool" onclick="choose('AI Search',this)">🔎<br>AI Search</div>
-<div class="tool" onclick="choose('AI Writing',this)">✍️<br>AI Writing</div>
-<div class="tool" onclick="choose('Document Analyzer',this)">📄<br>Document Analyzer</div>
+  <div class="tool active" onclick="choose('AI Chat',this)">
+    <span class="tool-icon">💬</span>AI Chat
+  </div>
+  <div class="tool" onclick="choose('Image Generator',this)">
+    <span class="tool-icon">🎨</span>Image Generator
+  </div>
+  <div class="tool" onclick="choose('Video Generator',this)">
+    <span class="tool-icon">🎬</span>Video Generator
+  </div>
+  <div class="tool" onclick="choose('AI Voice',this)">
+    <span class="tool-icon">🎙️</span>AI Voice
+  </div>
+  <div class="tool" onclick="choose('AI Coding',this)">
+    <span class="tool-icon">💻</span>AI Coding
+  </div>
+  <div class="tool" onclick="choose('AI Search',this)">
+    <span class="tool-icon">🔎</span>AI Search
+  </div>
+  <div class="tool" onclick="choose('AI Writing',this)">
+    <span class="tool-icon">✍️</span>AI Writing
+  </div>
+  <div class="tool" onclick="choose('Document Analyzer',this)">
+    <span class="tool-icon">📄</span>Document Analyzer
+  </div>
 </section>
 
 <main>
-<h2 id="heading">AI Chat</h2>
-<textarea id="prompt" placeholder="Type your prompt here..."></textarea>
-<button onclick="send()">Send</button>
-<div id="output">Welcome to NORCRUX AI! Choose a tool and enter a prompt.</div>
+  <h2 id="heading">AI Chat</h2>
+
+  <textarea id="prompt"
+    placeholder="Ask NORCRUX AI anything..."></textarea>
+
+  <button id="sendButton" type="button" onclick="send()">
+    Send
+  </button>
+
+  <div id="output">
+    Welcome to NORCRUX AI! Ask your first question.
+  </div>
 </main>
 
-<footer>© 2026 NORCRUX AI</footer>
+<footer>© 2026 NORCRUX AI · Built for the future</footer>
 
 <script>
-let selected="AI Chat";
+let selected = "AI Chat";
 
-function choose(name,element){
- selected=name;
- document.getElementById("heading").textContent=name;
- document.querySelectorAll(".tool").forEach(t=>t.classList.remove("active"));
- element.classList.add("active");
+function choose(name, element) {
+  selected = name;
+  document.getElementById("heading").textContent = name;
+
+  document.querySelectorAll(".tool").forEach(function(tool) {
+    tool.classList.remove("active");
+  });
+
+  element.classList.add("active");
+
+  document.getElementById("output").textContent =
+    name === "AI Chat"
+      ? "Ask NORCRUX AI anything!"
+      : name + " selected. This tool needs its own service connection.";
 }
 
-
-async function send(){
+async function send() {
   const input = document.getElementById("prompt");
   const output = document.getElementById("output");
-  const value = input.value.trim();
+  const button = document.getElementById("sendButton");
+  const message = input.value.trim();
 
-  if (!value) return;
+  if (!message) {
+    output.textContent = "Please type a question first.";
+    return;
+  }
 
+  if (selected !== "AI Chat") {
+    output.textContent =
+      selected + " is not connected yet. Please select AI Chat.";
+    return;
+  }
+
+  button.disabled = true;
   output.textContent = "NORCRUX AI is thinking...";
 
   try {
@@ -95,22 +264,31 @@ async function send(){
       "https://norcrux-ai-api.mukundachakkera.workers.dev/chat",
       {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({message: value})
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message
+        })
       }
     );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "Request failed");
+      throw new Error(data.error || "AI request failed.");
     }
 
-    output.textContent = data.reply;
+    output.textContent = data.reply || "No answer received.";
+
   } catch (error) {
-    output.textContent = "Connection error: " + error.message;
+    output.textContent =
+      "Connection error: " + error.message;
+  } finally {
+    button.disabled = false;
   }
 }
 </script>
+
 </body>
 </html>
