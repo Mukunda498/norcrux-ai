@@ -95,6 +95,35 @@ async function send(){
      "https://norcrux-ai-api.mukundachakkera.workers.dev/chat",
      {
        method: "POST",
+       headers: {"Content-Type": "application/json"},
+       body: JSON.stringify({message: value})
+     }
+   );
+
+   const data = await response.json();
+
+   if(!response.ok) {
+     throw new Error(data.error || "Request failed");
+   }
+
+   output.textContent = data.reply;
+ } catch(error) {
+   output.textContent = "Connection error: " + error.message;
+ }
+}
+ const input = document.getElementById("prompt");
+ const output = document.getElementById("output");
+ const value = input.value.trim();
+
+ if(!value) return;
+
+ output.textContent = "NORCRUX AI is thinking...";
+
+ try {
+   const response = await fetch(
+     "https://norcrux-ai-api.mukundachakkera.workers.dev/chat",
+     {
+       method: "POST",
        headers: {
          "Content-Type": "application/json"
        },
